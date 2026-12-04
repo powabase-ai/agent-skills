@@ -235,7 +235,7 @@ exactly where to go** (full table in [studio-setup-and-human-handoff.md](referen
 | --- | --- |
 | Project URL / API keys / Database URL | **Connect modal** (project header → Connect) |
 | BYOK model provider keys (or "AI-on-us" status) | **Settings → LLM Provider Keys** |
-| `web_search` needs `EXA_API_KEY`; `web_scrape` needs `FIRECRAWL_API_KEY` | **Settings → Tools** *(also settable via `PUT /api/settings`)* |
+| `web_search` / `web_scrape` / URL import say *"currently unavailable"* | **Powabase support**. The Exa and Firecrawl keys are platform-provided on managed cloud; there is no project setting for them |
 | Database restore / point-in-time recovery | **Email support** (no self-service) |
 | Out of credits after a `402` | Top up / upgrade (account-level) |
 

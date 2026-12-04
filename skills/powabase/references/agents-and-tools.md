@@ -178,10 +178,10 @@ POST /api/agents/{id}/tools   { "tool_name": "database_query" }
 | `database_query` | Read-only `SELECT` (single statement). Runs **as the caller** (see the callout below). Only allowlisted built-in functions, operators and casts. 50k-char cap, 30 s timeout. |
 | `database_write` | INSERT/UPDATE/DELETE; UPDATE/DELETE require `WHERE`. Same privilege model as `database_query`. |
 | `http_request` | External HTTP, 10k-char cap, 30 s. **No SSRF protection** — can reach `localhost`/RFC1918/`169.254.169.254`. |
-| `code_execute` | Python/JS in a sandbox. Needs platform `CODE_SANDBOX_URL` (+ optional `CODE_SANDBOX_API_KEY`); else returns *"Code sandbox is not configured"*. |
+| `code_execute` | Python/JS in a sandbox. Needs platform `CODE_SANDBOX_URL` (+ optional `CODE_SANDBOX_API_KEY`); else returns *"Code execution is currently unavailable. Please try again later."* |
 | `storage_read` / `storage_write` | Project Storage list/download / upload UTF-8 text. `storage_read` returns a **signed URL** for binary files (inline content only for text). |
-| `web_search` | Exa.ai (1–10 results, ~20–50k chars). Five `search_type` modes incl. agentic **`deep`** / **`deep-reasoning`** (slower, pricier — see callout). **Needs `EXA_API_KEY`** (Settings → Tools). |
-| `web_scrape` | Firecrawl → markdown (≤200k chars — exempt from the 50k cap). **Needs `FIRECRAWL_API_KEY`**; `include_images` uses `gpt-4.1-mini` vision; direct image URLs bypass Firecrawl. |
+| `web_search` | Exa.ai (1–10 results, ~20–50k chars). Five `search_type` modes incl. agentic **`deep`** / **`deep-reasoning`** (slower, pricier — see callout). No setup on managed cloud: the platform provides the Exa key and bills each search in credits (self-host: `EXA_API_KEY` env var). |
+| `web_scrape` | Firecrawl → markdown (≤200k chars — exempt from the 50k cap). No setup on managed cloud: the platform provides the Firecrawl key and bills each scrape in credits (self-host: `FIRECRAWL_API_KEY` env var); `include_images` uses the `VISION_MODEL` setting (default `gpt-5-mini`); direct image URLs bypass Firecrawl. |
 
 > **Tool privileges (0.12.0+).** Database and storage tools act as the caller, not
 > as a superuser:

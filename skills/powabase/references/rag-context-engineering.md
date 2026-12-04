@@ -14,7 +14,7 @@ A Source is an uploaded file whose text is extracted asynchronously for indexing
 | GET | `/api/sources` | List sources (optional `?status=`) |
 | POST | `/api/sources/upload` | Upload a file (`multipart/form-data`) |
 | POST | `/api/sources/import-from-storage` | Import a file already in project Storage (`{bucket, path, name?}`) |
-| POST | `/api/sources/import-url` | Import web content (`{mode, urls, max_pages?}`); needs a Firecrawl key |
+| POST | `/api/sources/import-url` | Import web content (`{mode, urls, max_pages?}`); scrapes via Firecrawl with the platform's key (billed per page in credits), nothing to configure |
 | GET | `/api/sources/{id}` | Get a source incl. `extraction_status` |
 | GET | `/api/sources/{id}/page-texts` | Extracted text by page (`?page=N`, 1-based) |
 | PATCH | `/api/sources/{id}` | Update `name` / `metadata` |
