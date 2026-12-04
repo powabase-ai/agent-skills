@@ -31,21 +31,21 @@ the human when a value is **behind the Studio** (credentials) or an action is
 category, and type (secrets are masked). `PUT /api/settings` bulk-updates:
 
 ```json
-PUT /api/settings   { "settings": { "VISION_MODEL": "gpt-5-mini", "AGENT_DEFAULT_MODEL": "gpt-4o" } }
+PUT /api/settings   { "settings": { "VISION_MODEL": "gpt-5-mini", "AGENT_DEFAULT_MODEL": "gpt-5.4-mini" } }
 ```
 
 Values are strings (stringify numbers/bools). Sending a secret's mask placeholder
 back is a no-op. `DELETE /api/settings/{key}` reverts to default;
 `POST /api/settings/reset-category` resets a whole category (`tools`, `agents`,
-`copilot`, `knowledge-indexing`, `knowledge-retrieval`, `compaction`, `sources`).
+`copilot`, `knowledge-indexing`, `knowledge-retrieval`, `sources`).
 Notable keys: `VISION_MODEL` (default
-`gpt-5-mini`), `AGENT_DEFAULT_MODEL` (default `gpt-5.2`), `KB_DEFAULT_TOP_K`,
+`gpt-5-mini`), `AGENT_DEFAULT_MODEL` (default `gpt-5.4-mini`), `KB_DEFAULT_TOP_K`,
 `RERANKER_DEFAULT_MODEL`, `copilot_model` (default `claude-opus-4-6`).
-(`code_execute`'s sandbox and the Exa / Firecrawl keys behind `web_search`,
-`web_scrape` and URL import are platform-level env vars, not project settings —
+(`code_execute`'s sandbox and the Exa / Firecrawl keys and Firecrawl endpoint behind
+`web_search`, `web_scrape` and URL import are platform-level env vars, not project settings —
 operator territory. `PUT /api/settings` rejects them as unknown.) These are a curated subset — `GET /api/settings` returns the
 **full** registry (90+ keys across `agents`/`tools`/`knowledge-indexing`/
-`knowledge-retrieval`/`copilot`/`compaction`/`sources`) with each key's current
+`knowledge-retrieval`/`copilot`/`sources`) with each key's current
 value and default; treat it as authoritative rather than hardcoding.
 
 ## 4. How to phrase the ask
