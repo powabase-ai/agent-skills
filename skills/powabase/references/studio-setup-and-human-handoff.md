@@ -11,7 +11,6 @@ over the API, how to phrase the ask, and the confusable-terms glossary.
 | --- | --- | --- |
 | Project URL, Anon / Service Role keys, JWT Secret, Database URL, connection strings | **Connect modal** (project header → **Connect**, or `?showConnect=true`) | The only place these are surfaced. |
 | BYOK model provider keys; see "AI-on-us" vs "BYOK required" status | **Settings → LLM Provider Keys** | Also doable via `POST/PUT /api/ai-provider-keys`. |
-| `web_search` key (`EXA_API_KEY`), `web_scrape` key (`FIRECRAWL_API_KEY`) | **Settings → Tools** | Also doable via `PUT /api/settings`. |
 | Aggregate observability (request counts, error rates, activity) | **Project overview** | Studio-only (control-plane data). |
 | Extraction queue (pending/running/failed) | **Extraction queue** view | Studio-only. |
 | Per-service health (Postgres, GoTrue, Storage, ...) | **Health checks** view | Studio-only; or `GET /api/health` for a basic ping. |
@@ -20,7 +19,7 @@ over the API, how to phrase the ask, and the confusable-terms glossary.
 
 ## 2. What you CAN do over the API (don't over-hand-off)
 
-Provider keys (`/api/ai-provider-keys`), settings incl. the Exa/Firecrawl keys
+Provider keys (`/api/ai-provider-keys`), project settings
 (`/api/settings`), reading run/execution logs, the health ping (`/api/health`), and
 your own `pg_dump` backups via the Database URL are all programmatic. Only reach for
 the human when a value is **behind the Studio** (credentials) or an action is
@@ -32,18 +31,19 @@ the human when a value is **behind the Studio** (credentials) or an action is
 category, and type (secrets are masked). `PUT /api/settings` bulk-updates:
 
 ```json
-PUT /api/settings   { "settings": { "EXA_API_KEY": "exa-...", "AGENT_DEFAULT_MODEL": "gpt-4o" } }
+PUT /api/settings   { "settings": { "VISION_MODEL": "gpt-5-mini", "AGENT_DEFAULT_MODEL": "gpt-4o" } }
 ```
 
 Values are strings (stringify numbers/bools). Sending a secret's mask placeholder
 back is a no-op. `DELETE /api/settings/{key}` reverts to default;
 `POST /api/settings/reset-category` resets a whole category (`tools`, `agents`,
 `copilot`, `knowledge-indexing`, `knowledge-retrieval`, `compaction`, `sources`).
-Notable keys: `EXA_API_KEY`, `FIRECRAWL_API_KEY`, `VISION_MODEL` (default
-`gpt-4.1-mini`), `AGENT_DEFAULT_MODEL` (default `gpt-5.2`), `KB_DEFAULT_TOP_K`,
+Notable keys: `VISION_MODEL` (default
+`gpt-5-mini`), `AGENT_DEFAULT_MODEL` (default `gpt-5.2`), `KB_DEFAULT_TOP_K`,
 `RERANKER_DEFAULT_MODEL`, `copilot_model` (default `claude-opus-4-6`).
-(`code_execute`'s sandbox is a platform-level env var, not a project setting —
-operator territory.) These are a curated subset — `GET /api/settings` returns the
+(`code_execute`'s sandbox and the Exa / Firecrawl keys behind `web_search`,
+`web_scrape` and URL import are platform-level env vars, not project settings —
+operator territory. `PUT /api/settings` rejects them as unknown.) These are a curated subset — `GET /api/settings` returns the
 **full** registry (90+ keys across `agents`/`tools`/`knowledge-indexing`/
 `knowledge-retrieval`/`copilot`/`compaction`/`sources`) with each key's current
 value and default; treat it as authoritative rather than hardcoding.
@@ -56,8 +56,9 @@ Be specific and unblock-able. Good asks:
   the project header and paste me the **Project URL** and the **Service Role
   (Secret) Key**." *(Remind them: server-side use only; don't paste it anywhere
   public.)*
-- "The `web_search` tool needs an Exa key. Either set `EXA_API_KEY` in **Settings →
-  Tools**, or give me the key and I'll set it via `PUT /api/settings`."
+- "Web search/scraping on your project says it's *currently unavailable*. That runs on
+  Powabase's own Exa/Firecrawl accounts, so there's nothing to set on your side —
+  please contact Powabase support."
 - "Your agent's model has no provider key. In **Settings → LLM Provider Keys**, add
   a key for `{provider}` (or confirm AI-on-us is active for it)."
 - "This needs a database restore, which is support-only. Email Powabase support with

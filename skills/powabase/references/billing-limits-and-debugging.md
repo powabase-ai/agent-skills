@@ -128,7 +128,7 @@ is spread across endpoints. Check in this order:
 | `insufficient_credits`, `balance: 0` | Free-tier cap (402). Top up; don't retry. |
 | `billing service unreachable` | 503, transient. Retry with backoff. |
 | `Missing API Key` / `provider_key_decrypt_failed` | No BYOK or platform key for the model's provider. Set one (Settings → LLM Provider Keys) or re-upsert. |
-| `Exa API key not configured` | `web_search` without `EXA_API_KEY`. Set it (Settings → Tools). |
+| `Web search is currently unavailable` / `Web scraping is currently unavailable` | The platform's Exa or Firecrawl key is missing. Nothing to set on the project: on managed cloud tell the user to contact Powabase support; self-hosted, set `EXA_API_KEY` / `FIRECRAWL_API_KEY` in the environment. |
 | `Code sandbox is not configured` | `code_execute` without the platform sandbox (`CODE_SANDBOX_URL`). Operator setup. |
 | `Doom loop detected` | Agent called the same tool with identical args 3× — usually it's misreading a tool result. Inspect that tool's `result`. |
 | `Output truncated` after 3 retries | Model hit `max_tokens` repeatedly. Raise it or shorten the system prompt. |
